@@ -1,0 +1,578 @@
+[gd_scene load_steps=45 format=3 uid="uid://ck3e5x6in6cuo"]
+
+[ext_resource type="Texture2D" uid="uid://ioskdtngmyrg" path="res://Assets/sprites/santa/santa.png" id="1_0b0g2"]
+[ext_resource type="Script" path="res://Scripts/character.gd" id="1_qr78d"]
+[ext_resource type="Script" path="res://Scripts/hurtbox.gd" id="3_tmaeg"]
+[ext_resource type="Script" path="res://Scripts/hitbox.gd" id="4_bgcac"]
+[ext_resource type="Texture2D" uid="uid://chxq3axqfokxg" path="res://Assets/sprites/santa/santa_special.png" id="4_vyra2"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_53iii"]
+radius = 11.0
+height = 48.0
+
+[sub_resource type="Animation" id="Animation_5n2nb"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("FlipContainer/basic_hitbox/CollisionShape2D:disabled")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("FlipContainer/basic_hitbox/CollisionShape2D:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-9, -29)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("FlipContainer/AnimatedSprite2D:animation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"idle"]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("FlipContainer/AnimatedSprite2D:frame")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("FlipContainer/AnimatedSprite2D:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, -25)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("FlipContainer/special_hitbox/CollisionPolygon2D:position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("FlipContainer/special_hitbox/CollisionPolygon2D:disabled")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("FlipContainer/special_hitbox/CollisionPolygon2D:rotation")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.866091]
+}
+
+[sub_resource type="Animation" id="Animation_6qmyb"]
+resource_name = "basic_attack"
+length = 0.233337
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("FlipContainer/basic_hitbox/CollisionShape2D:disabled")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.1, 0.233333),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("FlipContainer/basic_hitbox/CollisionShape2D:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-13, -25)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("FlipContainer/AnimatedSprite2D:animation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"basic_attack"]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("FlipContainer/AnimatedSprite2D:frame")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0, 4]
+}
+
+[sub_resource type="Animation" id="Animation_ybvnk"]
+resource_name = "damage"
+length = 0.26667
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("FlipContainer/AnimatedSprite2D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"damage"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("FlipContainer/AnimatedSprite2D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.266667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0, 4]
+}
+
+[sub_resource type="Animation" id="Animation_jmsmj"]
+resource_name = "idle"
+loop_mode = 1
+
+[sub_resource type="Animation" id="Animation_63l04"]
+resource_name = "special_attack"
+length = 0.933337
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("FlipContainer/AnimatedSprite2D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"special_attack"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("FlipContainer/AnimatedSprite2D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.933333),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0, 13]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("FlipContainer/AnimatedSprite2D:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [Vector2(0, -35)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("FlipContainer/special_hitbox/CollisionPolygon2D:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.466667, 0.566667, 0.666667, 0.7, 0.766667, 0.833333, 0.933333),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, 0), Vector2(-5, 1), Vector2(-25, -8), Vector2(-28, -34), Vector2(-23, -36), Vector2(-9, -54), Vector2(11, -55)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("FlipContainer/special_hitbox/CollisionPolygon2D:disabled")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.466667, 0.566667, 0.933337),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [true, true, false, true]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("FlipContainer/special_hitbox/CollisionPolygon2D:rotation")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.466667, 0.566667, 0.666667, 0.7, 0.766667, 0.833333, 0.933333),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.0, 0.168549, 0.866091, 1.63761, 1.9726, 2.76592, 3.37707]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_r52ue"]
+_data = {
+"RESET": SubResource("Animation_5n2nb"),
+"basic_attack": SubResource("Animation_6qmyb"),
+"damage": SubResource("Animation_ybvnk"),
+"idle": SubResource("Animation_jmsmj"),
+"special_attack": SubResource("Animation_63l04")
+}
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ypahw"]
+atlas = ExtResource("1_0b0g2")
+region = Rect2(0, 100, 40, 50)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_32ylk"]
+atlas = ExtResource("1_0b0g2")
+region = Rect2(40, 100, 40, 50)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bs00a"]
+atlas = ExtResource("1_0b0g2")
+region = Rect2(80, 100, 40, 50)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2frhb"]
+atlas = ExtResource("1_0b0g2")
+region = Rect2(120, 100, 40, 50)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w73gd"]
+atlas = ExtResource("1_0b0g2")
+region = Rect2(160, 100, 40, 50)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4vae5"]
+atlas = ExtResource("1_0b0g2")
+region = Rect2(0, 150, 40, 50)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pbvps"]
+atlas = ExtResource("1_0b0g2")
+region = Rect2(40, 150, 40, 50)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ypor5"]
+atlas = ExtResource("1_0b0g2")
+region = Rect2(80, 150, 40, 50)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wwmgw"]
+atlas = ExtResource("1_0b0g2")
+region = Rect2(120, 150, 40, 50)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ly6ts"]
+atlas = ExtResource("1_0b0g2")
+region = Rect2(160, 150, 40, 50)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_db4an"]
+atlas = ExtResource("1_0b0g2")
+region = Rect2(0, 0, 40, 50)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rfkma"]
+atlas = ExtResource("1_0b0g2")
+region = Rect2(40, 0, 40, 50)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_aoc1j"]
+atlas = ExtResource("4_vyra2")
+region = Rect2(0, 0, 80, 70)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_68d85"]
+atlas = ExtResource("4_vyra2")
+region = Rect2(80, 0, 80, 70)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lfdhg"]
+atlas = ExtResource("4_vyra2")
+region = Rect2(160, 0, 80, 70)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gt0sy"]
+atlas = ExtResource("4_vyra2")
+region = Rect2(240, 0, 80, 70)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_aghxm"]
+atlas = ExtResource("4_vyra2")
+region = Rect2(320, 0, 80, 70)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rptg6"]
+atlas = ExtResource("4_vyra2")
+region = Rect2(400, 0, 80, 70)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ulrw5"]
+atlas = ExtResource("4_vyra2")
+region = Rect2(480, 0, 80, 70)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k7q42"]
+atlas = ExtResource("4_vyra2")
+region = Rect2(560, 0, 80, 70)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t3i5r"]
+atlas = ExtResource("4_vyra2")
+region = Rect2(640, 0, 80, 70)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xnhge"]
+atlas = ExtResource("4_vyra2")
+region = Rect2(720, 0, 80, 70)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tbvgj"]
+atlas = ExtResource("4_vyra2")
+region = Rect2(800, 0, 80, 70)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h4hue"]
+atlas = ExtResource("4_vyra2")
+region = Rect2(880, 0, 80, 70)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ysu5k"]
+atlas = ExtResource("4_vyra2")
+region = Rect2(960, 0, 80, 70)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i0231"]
+atlas = ExtResource("4_vyra2")
+region = Rect2(1040, 0, 80, 70)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_402oo"]
+atlas = ExtResource("1_0b0g2")
+region = Rect2(0, 50, 40, 50)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ncpht"]
+atlas = ExtResource("1_0b0g2")
+region = Rect2(40, 50, 40, 50)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o4o08"]
+atlas = ExtResource("1_0b0g2")
+region = Rect2(80, 50, 40, 50)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8qtei"]
+atlas = ExtResource("1_0b0g2")
+region = Rect2(120, 50, 40, 50)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_l8x74"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ypahw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_32ylk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bs00a")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2frhb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w73gd")
+}],
+"loop": false,
+"name": &"basic_attack",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4vae5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pbvps")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ypor5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wwmgw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ly6ts")
+}],
+"loop": true,
+"name": &"damage",
+"speed": 7.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_db4an")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rfkma")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_aoc1j")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_68d85")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lfdhg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gt0sy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_aghxm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rptg6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ulrw5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k7q42")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t3i5r")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xnhge")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tbvgj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h4hue")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ysu5k")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i0231")
+}],
+"loop": false,
+"name": &"special_attack",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_402oo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ncpht")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o4o08")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8qtei")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8jog7"]
+size = Vector2(6.52596, 40.2827)
+
+[node name="Santa" type="CharacterBody2D"]
+collision_layer = 0
+collision_mask = 7
+script = ExtResource("1_qr78d")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -24)
+shape = SubResource("CapsuleShape2D_53iii")
+
+[node name="hurtbox" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 0
+script = ExtResource("3_tmaeg")
+health = 10
+
+[node name="hurtarea" type="CollisionShape2D" parent="hurtbox"]
+position = Vector2(0, -24)
+shape = SubResource("CapsuleShape2D_53iii")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_r52ue")
+}
+autoplay = "idle"
+
+[node name="FlipContainer" type="Node2D" parent="."]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="FlipContainer"]
+position = Vector2(0, -25)
+sprite_frames = SubResource("SpriteFrames_l8x74")
+animation = &"idle"
+autoplay = "idle"
+
+[node name="basic_hitbox" type="Area2D" parent="FlipContainer"]
+collision_layer = 0
+collision_mask = 0
+script = ExtResource("4_bgcac")
+cooldown = 0.25
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FlipContainer/basic_hitbox"]
+position = Vector2(-9, -29)
+rotation = 0.189568
+shape = SubResource("RectangleShape2D_8jog7")
+disabled = true
+
+[node name="special_hitbox" type="Area2D" parent="FlipContainer"]
+script = ExtResource("4_bgcac")
+damage = 3
+cooldown = 1.0
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="FlipContainer/special_hitbox"]
+rotation = 0.866091
+polygon = PackedVector2Array(-18, -3, -30, -21, -32, -45, -23, -53, -26, -60, -40, -46, -38, -20, -28, -3)
+disabled = true
+
+[connection signal="received_damage" from="hurtbox" to="." method="_on_hurtbox_received_damage"]
+[connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]

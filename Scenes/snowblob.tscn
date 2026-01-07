@@ -1,0 +1,91 @@
+[gd_scene load_steps=12 format=3 uid="uid://blkeakmmroj3u"]
+
+[ext_resource type="Texture2D" uid="uid://bu2bn4vnq254i" path="res://Assets/sprites/snowBlob.png" id="1_l6oxa"]
+[ext_resource type="Script" path="res://Scripts/hurtbox.gd" id="2_eyv2r"]
+[ext_resource type="Script" path="res://Scripts/snowblob.gd" id="2_rg0qp"]
+[ext_resource type="Script" path="res://Scripts/hitbox.gd" id="4_hyewh"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4qup7"]
+atlas = ExtResource("1_l6oxa")
+region = Rect2(32, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vmbkc"]
+atlas = ExtResource("1_l6oxa")
+region = Rect2(64, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qm25w"]
+atlas = ExtResource("1_l6oxa")
+region = Rect2(96, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2ka4l"]
+atlas = ExtResource("1_l6oxa")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_1o0c5"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4qup7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vmbkc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qm25w")
+}],
+"loop": false,
+"name": &"damage",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2ka4l")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_eamnd"]
+radius = 13.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_j2j77"]
+radius = 13.0
+
+[node name="snowblob" type="Node2D"]
+position = Vector2(-1, -13)
+script = ExtResource("2_rg0qp")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_1o0c5")
+autoplay = "default"
+
+[node name="hurtbox" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 8
+script = ExtResource("2_eyv2r")
+health = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="hurtbox"]
+position = Vector2(2, 0)
+shape = SubResource("CircleShape2D_eamnd")
+
+[node name="wallCheck" type="RayCast2D" parent="."]
+target_position = Vector2(-15, 0)
+collision_mask = 4
+
+[node name="downCheck" type="RayCast2D" parent="."]
+position = Vector2(-13, 0)
+target_position = Vector2(0, 16)
+collision_mask = 4
+
+[node name="hitbox" type="Area2D" parent="."]
+collision_layer = 7
+collision_mask = 0
+script = ExtResource("4_hyewh")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="hitbox"]
+position = Vector2(2, 0)
+shape = SubResource("CircleShape2D_j2j77")
+
+[connection signal="received_damage" from="hurtbox" to="." method="_on_area_2d_received_damage"]

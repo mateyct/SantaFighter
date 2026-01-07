@@ -1,0 +1,21 @@
+[gd_scene load_steps=2 format=3 uid="uid://cxoym8udcn4eu"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_42pcg"]
+bg_color = Color(0.92549, 0, 0.192157, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[node name="Node2D" type="Node2D"]
+
+[node name="HealthBar" type="ProgressBar" parent="."]
+offset_left = -71.0
+offset_top = -13.0
+offset_right = 72.0
+offset_bottom = 14.0
+theme_override_styles/fill = SubResource("StyleBoxFlat_42pcg")
+max_value = 10.0
+step = 1.0
+value = 10.0
+show_percentage = false
